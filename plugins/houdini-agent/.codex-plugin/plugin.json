@@ -1,0 +1,26 @@
+{
+  "name": "houdini-agent",
+  "version": "1.0.0+codex.20260817022045",
+  "description": "MCP-first Houdini scene, procedural generator, VEX, CTRL, TOP, and PDG workflows.",
+  "author": {
+    "name": "Local 3D workflow team"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Houdini Agent",
+    "shortDescription": "MCP-first Houdini scene and procedural generator workflows.",
+    "longDescription": "Inspect, edit, and validate live Houdini scenes while keeping nodes, VEX, CTRL parameters, TOP work items, exports, and user-authored state synchronized.",
+    "developerName": "Local 3D workflow team",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Write",
+      "Review"
+    ],
+    "defaultPrompt": [
+      "Inspect the active Houdini scene and diagnose the selected generator through MCP.",
+      "Update this Houdini VEX and CTRL contract while preserving authored parameter state.",
+      "Audit this TOP/Wedge graph and validate a small semantic export batch."
+    ]
+  }
+}

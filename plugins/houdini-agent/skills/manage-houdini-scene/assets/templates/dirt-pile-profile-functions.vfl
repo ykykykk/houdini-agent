@@ -1,0 +1,221 @@
+// Shared low-frequency dirt-pile helpers.
+// Copy into a project Wrangle and adapt attribute/channel paths to the audited network.
+// Units: positions/heights in metres, phi in degrees, ratios unitless.
+
+float pile_relaxed_distance(float d; float xi; float kappa; float reference_radius)
+{
+    d = max(d, 0.0);
+    float relaxed = d;
+    if (xi > 1e-6)
+        relaxed -= xi * (1.0 - exp(-d / xi));
+
+    // Bounded whole-slope curvature.  The former kappa*d*d/(2R) term can
+    // become non-monotonic for negative kappa at large d, making a profile
+    // cross zero and then reappear as a detached outer island.  After point
+    // deletion those islands become thin fins.  This rational form has a
+    // bounded derivative contribution that tends to kappa/2.
+    if (abs(kappa) > 1e-8 && reference_radius > 1e-6)
+        relaxed += kappa * d * d
+            / (2.0 * (reference_radius + d));
+
+    return relaxed;
+}
+
+// All modes use Euclidean distance to realized source positions. Area width
+// belongs in the source coordinates themselves; never subtract it from the
+// candidate distance.
+float pile_source_distance(float euclidean_distance; int source_type; float source_radius)
+{
+    return max(euclidean_distance, 0.0);
+}
+
+float pile_positive_part(float raw_height; float toe_delta)
+{
+    if (raw_height <= 0.0)
+        return 0.0;
+    if (toe_delta <= 1e-6 || raw_height >= toe_delta)
+        return raw_height;
+
+    // Established C1 horizontal toe used by the generator. Apply it only
+    // after all source candidates and seam deposition have been combined.
+    float u = clamp(raw_height / toe_delta, 0.0, 1.0);
+    return toe_delta * (2.0 * u * u - u * u * u);
+}
+
+// Optional alternative when a strict no-slope-amplification toe is requested.
+// Its derivative with respect to raw_height is in [0,1), but unlike the
+// established cubic toe it slightly lowers positive heights beyond the toe.
+float pile_positive_part_slope_safe(float raw_height; float toe_delta)
+{
+    if (raw_height <= 0.0)
+        return 0.0;
+    if (toe_delta <= 1e-6)
+        return raw_height;
+    return raw_height
+        - toe_delta * (1.0 - exp(-raw_height / toe_delta));
+}
+
+float pile_candidate(
+    float metric_distance;
+    float source_height;
+    float repose_angle_deg;
+    float peak_relaxation;
+    float slope_curvature)
+{
+    float safe_height = max(source_height, 1e-6);
+    float slope = tan(radians(clamp(repose_angle_deg, 0.1, 89.0)));
+    float reference_radius = safe_height / max(slope, 1e-6);
+    float shaped_distance = pile_relaxed_distance(
+        metric_distance,
+        max(peak_relaxation, 0.0),
+        clamp(slope_curvature, -0.03, 0.06),
+        reference_radius
+    );
+    return safe_height - slope * shaped_distance;
+}
+
+// Deterministic low-discrepancy point in a unit square.  Use this for Area
+// Multi-Peak mode instead of rows or a regular grid.  Rotating/translating the
+// resulting point belongs to the caller.  peak_count must be clamped to 2..24
+// by CTRL and by every consumer; Single mode ignores it and always uses 1.
+vector2 pile_area_source_uv(int index; float seed_phase_u; float seed_phase_v)
+{
+    float u = frac(0.5 + seed_phase_u + index * 0.7548776662466927);
+    float v = frac(0.5 + seed_phase_v + index * 0.5698402909980532);
+    return set(u, v);
+}
+
+// Order-preserving front-edge setback for a positive Z domain.  setback_mask
+// is 1 at the side edge and 0 at the inner transition. The side remains at
+// Z=0 and the interior retreats to +Z, matching the established visual shape.
+// The remap affects only
+// the first 2*setback metres and has derivative >= 0.5, so structured-grid
+// rows never collapse.  Do not replace this with max(z-offset, 0).
+float pile_monotonic_front_setback(
+    float z; float domain_size_z; float setback; float setback_mask)
+{
+    float size_z = max(domain_size_z, 1e-4);
+    float safe_setback = clamp(setback, 0.0, 0.475 * size_z);
+    float source_z = clamp(z, 0.0, size_z);
+    if (safe_setback <= 1e-8)
+        return source_z;
+
+    float transition_end = min(size_z, 2.0 * safe_setback);
+    if (source_z >= transition_end)
+        return source_z;
+
+    float front_z = safe_setback
+        * (1.0 - clamp(setback_mask, 0.0, 1.0));
+    return lerp(front_z, transition_end, source_z / transition_end);
+}
+
+// C1 free-boundary cap. The contact is horizontal and the derivative reaches
+// but never exceeds the repose slope. Use min(surface_height, returned_cap).
+float pile_slope_safe_boundary_cap(
+    float distance_to_boundary; float repose_slope; float toe_width)
+{
+    float d = max(distance_to_boundary, 0.0);
+    float slope = max(repose_slope, 0.0);
+    float w = max(toe_width, 1e-6);
+    if (d < w)
+        return slope * d * d / (2.0 * w);
+    return slope * (d - 0.5 * w);
+}
+
+// Shared low-frequency repose-angle offset. Evaluate this with the same seed,
+// local source coordinates, and correlation scale in generation and boundary
+// prediction. The returned value is in [-1, 1] up to floating-point error.
+float pile_correlated_repose_field(
+    float local_x; float local_z; float correlation_scale;
+    float phase1; float phase2)
+{
+    float scale = max(correlation_scale, 1e-6);
+    float u = local_x / scale;
+    float v = local_z / scale;
+    return
+        0.65 * sin(6.28318530718 * u + phase1)
+        + 0.35 * sin(
+            6.28318530718 * (0.5 * u + 0.8660254 * v)
+            + phase2
+        );
+}
+
+// Low-frequency, monotonic remap for Ridge source parameters. Endpoints stay
+// fixed and order is preserved when variation <= 0.65 because
+// dt_warp/dt = 1 + a1*sin(2*pi*t+p1) + a2*sin(4*pi*t+p2) remains positive.
+float pile_ridge_spacing_remap(
+    float t; float variation; float phase1; float phase2)
+{
+    float v = clamp(variation, 0.0, 0.65);
+    float a1 = 0.72 * v;
+    float a2 = 0.28 * v;
+    t += a1 / 6.28318530718
+        * (cos(phase1) - cos(6.28318530718 * t + phase1));
+    t += a2 / 12.56637061436
+        * (cos(phase2) - cos(12.56637061436 * t + phase2));
+    return clamp(t, 0.0, 1.0);
+}
+
+// Compact-support polynomial smooth maximum used as static seam deposition.
+// It deliberately remains active while q2 is slightly below zero. This lets
+// the merged surface continue along the blended source slopes until the merged
+// envelope reaches its own zero-height contact; applying pile_positive_part()
+// afterwards gives that contact the same horizontal C1 toe as the base pile.
+// The small local footprint extension is intentional. A footprint-locked fade
+// at q2=0 is a different policy and must not be mixed into this function.
+// The crown guard prevents increasing settling from flattening the dominant tip.
+float pile_settled_envelope(
+    float highest; float second_highest; float reference_height;
+    float source_ceiling; int highest_group; int second_group;
+    float settling; export float seam_fill)
+{
+    float q1 = max(highest, second_highest);
+    float q2 = min(highest, second_highest);
+    float band = clamp(settling, 0.0, 1.0)
+        * 0.24 * max(reference_height, 0.0);
+    seam_fill = 0.0;
+
+    if (
+        band <= 1e-6
+        || highest_group < 0
+        || second_group < 0
+        || highest_group == second_group
+    )
+        return q1;
+
+    float gap = q1 - q2;
+    if (gap >= band)
+        return q1;
+
+    float remain = band - gap;
+    float raw_fill = remain * remain / (4.0 * band);
+    float crown_clearance = max(source_ceiling - q1, 0.0);
+    float crown_guard = smooth(
+        0.02 * reference_height,
+        0.15 * reference_height,
+        crown_clearance
+    );
+    seam_fill = min(
+        raw_fill * crown_guard,
+        0.5 * crown_clearance
+    );
+    return q1 + seam_fill;
+}
+
+// Insert a candidate while retaining only the strongest two.
+void pile_insert_candidate(float candidate; export float highest; export float second_highest)
+{
+    if (candidate > highest)
+    {
+        second_highest = highest;
+        highest = candidate;
+    }
+    else if (candidate > second_highest)
+    {
+        second_highest = candidate;
+    }
+}
+
+// A boundary solver must use pile_relaxed_distance() with the same xi, kappa,
+// metric, and effective parameters used by pile_candidate(). Do not constrain
+// the relaxed profile with the ideal-cone radius alone.

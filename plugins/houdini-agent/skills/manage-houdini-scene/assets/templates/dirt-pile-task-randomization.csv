@@ -1,0 +1,31 @@
+order,attribute,target_ctrl,type,min,max,notes
+1,profile_random_seed,/obj/dirt_pile_generator1/CTRL/profile_random_seed,int,0,1000000000,Macro realization seed
+2,profile_source_type,/obj/dirt_pile_generator1/CTRL/profile_source_type,int,0,2,0 Single Peak; 1 Line Multi-Peak; 2 Area Multi-Peak
+3,profile_height,/obj/dirt_pile_generator1/CTRL/profile_height,float,1.4,4.2,Requested random height; effective solve owns boundary compliance
+4,repose_angle,/obj/dirt_pile_generator1/CTRL/repose_angle,float,31,39,One material angle shared by all peaks
+5,profile_center_x,/obj/dirt_pile_generator1/CTRL/profile_center_x,float,2,6,Live Wedge range follows 25%..75% of fixed CTRL domain width
+6,profile_center_z,/obj/dirt_pile_generator1/CTRL/profile_center_z,float,1.915,8.043,Live Wedge range follows 10%..42% of fixed CTRL domain depth
+7,profile_rotation,/obj/dirt_pile_generator1/CTRL/profile_rotation,float,-180,180,Line or area distribution orientation
+8,profile_source_length,/obj/dirt_pile_generator1/CTRL/profile_source_length,float,1.5,6,Active for multi-peak distribution
+9,profile_source_radius,/obj/dirt_pile_generator1/CTRL/profile_source_radius,float,0.35,2.2,Area half-width/source spread
+10,profile_peak_count,/obj/dirt_pile_generator1/CTRL/profile_peak_count,int,2,12,Multi-peak randomized range within the 2..24 hard contract
+11,profile_source_spacing_variation,/obj/dirt_pile_generator1/CTRL/profile_source_spacing_variation,float,0.1,0.65,Nonuniform monotonic line spacing
+12,profile_curve_strength,/obj/dirt_pile_generator1/CTRL/profile_curve_strength,float,0.015,0.12,Low-frequency source-path curvature
+13,profile_height_variation,/obj/dirt_pile_generator1/CTRL/profile_height_variation,float,0.04,0.25,Secondary peaks never exceed crown ceiling
+14,profile_peak_settling,/obj/dirt_pile_generator1/CTRL/profile_peak_settling,float,0.2,0.75,Compact seam deposition strength
+15,profile_xi_ratio,/obj/dirt_pile_generator1/CTRL/profile_xi_ratio,float,0.02,0.10,Crown relaxation relative to ideal support radius
+16,detail_seed_offset,/obj/dirt_pile_generator1/CTRL/detail_seed_offset,int,0,1000000000,Detail realization seed grouped with surface-detail controls
+17,detail_strength,/obj/dirt_pile_generator1/CTRL/detail_strength,float,0.6,6,Strong artistic detail range
+18,detail_slope_variation,/obj/dirt_pile_generator1/CTRL/detail_slope_variation,float,4,16,Detail slope budget in degrees
+19,detail_scale_ratio,/obj/dirt_pile_generator1/CTRL/detail_scale_ratio,float,0.06,0.25,Mesoscale wavelength ratio
+20,detail_anisotropy,/obj/dirt_pile_generator1/CTRL/detail_anisotropy,float,1.5,6,Longer downhill correlation
+21,detail_slide_amount,/obj/dirt_pile_generator1/CTRL/detail_slide_amount,float,0.2,1.8,Erosion/deposition event strength
+22,detail_slide_count,/obj/dirt_pile_generator1/CTRL/detail_slide_count,int,2,15,Sparse slide event count
+23,detail_streak_amount,/obj/dirt_pile_generator1/CTRL/detail_streak_amount,float,0.2,2,Flow-aligned streak strength
+24,detail_repose_margin,/obj/dirt_pile_generator1/CTRL/detail_repose_margin,float,3,25,Artistic residual guard margin; not material repose angle
+25,excavation_center_x,/obj/dirt_pile_generator1/CTRL/excavation_center_x,float,1.58,6.42,Live Wedge range derives from fixed domain width; bucket half-width; and edge softness
+26,excavation_travel_depth,/obj/dirt_pile_generator1/CTRL/excavation_travel_depth,float,1,4,Live maximum is min(4 m; 25% of fixed CTRL domain depth)
+27,excavation_floor_y,/obj/dirt_pile_generator1/CTRL/excavation_floor_y,float,0,0.9,Random retained floor height after the cut
+28,excavation_pitch_deg,/obj/dirt_pile_generator1/CTRL/excavation_pitch_deg,float,-8,20,Random bucket-path pitch within the SOP hard limit
+29,excavation_yaw_deg,/obj/dirt_pile_generator1/CTRL/excavation_yaw_deg,float,-12,12,Slight random Y-axis rotation
+30,relaxation_fill_ratio,/obj/dirt_pile_generator1/CTRL/relaxation_fill_ratio,float,0.25,0.60,Random cut-edge versus pit-fill balance
