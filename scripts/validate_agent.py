@@ -22,6 +22,7 @@ REQUIRED = [
     SKILL / "references" / "dirt-pile-generator-model.md",
     SKILL / "references" / "houdini-staged-relaxation.md",
     SKILL / "references" / "houdini-top-batch-workflow.md",
+    SKILL / "references" / "houdini-usd-export-contract.md",
     SKILL / "scripts" / "New-HoudiniChangeRecord.ps1",
     SKILL / "scripts" / "Test-DirtPileCoverage.ps1",
     SKILL / "assets" / "templates" / "dirt-pile-profile-functions.vfl",
@@ -54,6 +55,15 @@ def main() -> None:
         relative = match.rstrip(".,;:)`")
         if not (SKILL / relative).exists():
             errors.append(f"Broken Skill resource reference: {relative}")
+
+    usd_contract = (SKILL / "references" / "houdini-usd-export-contract.md").read_text(encoding="utf-8")
+    for required_text in ("Z-up", "upAxis", "about X", "world bounding box"):
+        if required_text not in usd_contract:
+            errors.append(f"USD export contract is missing: {required_text}")
+
+    dirt_model = (SKILL / "references" / "dirt-pile-generator-model.md").read_text(encoding="utf-8")
+    if "Configure Layer LOP authors default prim `/World`, Y-up" in dirt_model:
+        errors.append("Dirt-pile USD export contract still defaults to Y-up")
 
     for path in ROOT.rglob("*"):
         if path.is_file() and ".git" not in path.parts:

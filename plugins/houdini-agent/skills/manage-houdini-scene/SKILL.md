@@ -26,6 +26,7 @@ Use direct file editing only for confirmed text sources such as Markdown, Python
 - For dirt, aggregate, or granular stockpile macro shapes, source distributions, boundary solving, surface detail, or dataset generation, read `references/dirt-pile-generator-model.md`. Reuse `assets/templates/dirt-pile-profile-functions.vfl` rather than retyping shared helpers.
 - For repeated excavation, deformation, erosion, loading, action-by-action repose recovery, local solve regions, or caching, read `references/houdini-staged-relaxation.md`.
 - For TOP/Wedge/PDG cardinality, semantic exports, scheduler preflight, UI instructions, or large batches, read `references/houdini-top-batch-workflow.md`. Treat named nodes and verified shortcuts in a consuming project as project-specific contracts, not universal Houdini behavior.
+- For USD or USDC export, layer metadata, axis conversion, or rotated output, read `references/houdini-usd-export-contract.md`. Export Z-up by default; rotate about X only when live source-axis evidence proves conversion is required.
 
 ## Preserve authored state
 

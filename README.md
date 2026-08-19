@@ -17,6 +17,7 @@
 - 保全用户现有 CTRL/TOP 值、表达式、Ramp、Seed、关键帧与恢复状态；
 - 维护料堆宏观形状、边界约束、分阶段挖掘/松弛和表面细节；
 - 审计 TOP/Wedge/PDG 基数、语义导出、索引继承和大批量预检；
+- 默认导出 Z-up USD，并仅在源坐标证据要求时通过共享 LOP 做 X 轴 90°转换；
 - 通过烹饪、属性回读、错误状态与视口证据验证结果。
 
 ## 本地安装
@@ -37,4 +38,3 @@ codex plugin add 'houdini-agent@houdini-agent-local'
 3. 使用系统 `plugin-creator` 更新插件 cachebuster。
 4. 重新安装 `houdini-agent@houdini-agent-local`。
 5. 比较源码与安装缓存，并在新任务验证触发。
-

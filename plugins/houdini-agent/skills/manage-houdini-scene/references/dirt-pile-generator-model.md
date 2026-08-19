@@ -474,7 +474,7 @@ The reusable range table is `assets/templates/dirt-pile-task-randomization.csv`;
 
 ## 14. Stage-owned USD export, TOP-owned scheduling
 
-Keep the USD asset contract in `/stage`, not duplicated inside `/tasks`. A SOP Import LOP imports the deterministic pile output beneath `/World/Pile`; a Configure Layer LOP authors default prim `/World`, Y-up, and `metersPerUnit = 1`; one USD ROP owns the static file format, prim hierarchy, flattening policy, and output expression.
+Keep the USD asset contract in `/stage`, not duplicated inside `/tasks`. A SOP Import LOP imports the deterministic pile output beneath `/World/Pile`; the shared export chain applies any evidence-required axis conversion; a Configure Layer LOP authors default prim `/World`, Z-up, and the project-approved `metersPerUnit`; one USD ROP owns the static file format, prim hierarchy, flattening policy, and output expression. Follow `references/houdini-usd-export-contract.md`; do not relabel Y-up geometry as Z-up without rotating it, and do not rotate geometry that is already Z-up.
 
 The TOP graph only schedules that Stage ROP for each randomized work item:
 
