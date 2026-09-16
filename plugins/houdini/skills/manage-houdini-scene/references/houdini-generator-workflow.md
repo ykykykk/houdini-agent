@@ -1,5 +1,7 @@
 # Houdini generator workflow
 
+All validation matrices, cooks, read-backs, screenshots, and visual checks in this reference are executed only when the user explicitly requests checking. Otherwise they are user-run acceptance guidance, except for the smallest check needed to avoid destructive, data-loss, serious configuration, or security risk.
+
 Use this workflow for changes to procedural generators, especially SOP networks with Wrangles and a central `CTRL` node.
 
 ## Contents

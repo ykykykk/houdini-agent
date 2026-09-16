@@ -1,5 +1,7 @@
 # Houdini CTRL schema
 
+Validation, cooking, complete rescans, temporary test values, and read-back steps in this reference run only after an explicit user checking request. Without one, preserve authored state, make the requested edit, perform only the smallest safety check, and stop.
+
 Use the existing interface style when it is already clear. Otherwise organize generator controls with this schema.
 
 ## Folder order

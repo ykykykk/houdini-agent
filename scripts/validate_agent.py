@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PLUGIN = ROOT / "plugins" / "houdini-agent"
+PLUGIN = ROOT / "plugins" / "houdini"
 SKILL = PLUGIN / "skills" / "manage-houdini-scene"
 
 REQUIRED = [
@@ -36,8 +36,8 @@ def main() -> None:
             errors.append(f"Missing required file: {path.relative_to(ROOT)}")
 
     manifest = json.loads((PLUGIN / ".codex-plugin" / "plugin.json").read_text(encoding="utf-8"))
-    if manifest.get("name") != "houdini-agent":
-        errors.append("Plugin name must be houdini-agent")
+    if manifest.get("name") != "houdini":
+        errors.append("Plugin name must be houdini")
     if not re.fullmatch(r"\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?", manifest.get("version", "")):
         errors.append("Plugin version is not semver-like")
 
@@ -45,8 +45,8 @@ def main() -> None:
     if marketplace.get("name") != "houdini-agent-local":
         errors.append("Marketplace name must be houdini-agent-local")
     entries = marketplace.get("plugins", [])
-    if len(entries) != 1 or entries[0].get("source", {}).get("path") != "./plugins/houdini-agent":
-        errors.append("Marketplace must point to ./plugins/houdini-agent")
+    if len(entries) != 1 or entries[0].get("source", {}).get("path") != "./plugins/houdini":
+        errors.append("Marketplace must point to ./plugins/houdini")
 
     skill_text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
     if not re.match(r"^---\nname: manage-houdini-scene\ndescription: .+\n---\n", skill_text):
@@ -76,7 +76,7 @@ def main() -> None:
 
     if errors:
         raise SystemExit("\n".join(f"ERROR: {error}" for error in errors))
-    print(f"PASS: houdini-agent source validated ({len(REQUIRED)} required files)")
+    print(f"PASS: houdini source validated ({len(REQUIRED)} required files)")
 
 
 if __name__ == "__main__":

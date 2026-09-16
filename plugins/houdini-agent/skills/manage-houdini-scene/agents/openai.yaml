@@ -1,4 +1,0 @@
-interface:
-  display_name: "Houdini Agent"
-  short_description: "MCP-first Houdini scene and procedural generator workflows"
-  default_prompt: "Use $manage-houdini-scene to inspect and update the active Houdini scene with live read-back validation."

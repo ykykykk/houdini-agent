@@ -1,5 +1,7 @@
 # Houdini USD export coordinate contract
 
+The validation-before-saving section, sample USD cook, `usdchecker`, reopening, and visual inspection are explicit-check mode only. Without an explicit checking request, perform at most the smallest format, target, save, or destructive-risk check and leave export acceptance to the user.
+
 Use this contract for Houdini USD or USDC export, Solaris layer metadata, axis conversion, and rotated deliverables.
 
 ## Author Z-up output

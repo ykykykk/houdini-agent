@@ -1,5 +1,7 @@
 # Houdini TOP batch generation
 
+Sample cooks, batch preflights, output inspection, coverage checks, screenshots, and complete validation in this reference run only when explicitly requested. Exact-target and capacity checks required to avoid destructive overwrite, data loss, or workstation exhaustion remain allowed as minimal safety checks.
+
 Use this reference for TOP/Wedge/PDG sample generation, staged dirt-pile variants, semantic USD/BGeo exports, large batch preflight, and user-facing instructions about the Houdini Network Editor.
 
 ## Verify UI instructions

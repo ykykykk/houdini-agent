@@ -1,14 +1,14 @@
 {
   "name": "houdini-agent-local",
   "interface": {
-    "displayName": "Houdini Agent Local"
+    "displayName": "Houdini Local"
   },
   "plugins": [
     {
-      "name": "houdini-agent",
+      "name": "houdini",
       "source": {
         "source": "local",
-        "path": "./plugins/houdini-agent"
+        "path": "./plugins/houdini"
       },
       "policy": {
         "installation": "AVAILABLE",

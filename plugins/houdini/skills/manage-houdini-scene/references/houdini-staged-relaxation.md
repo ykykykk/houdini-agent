@@ -1,5 +1,7 @@
 # Houdini staged excavation and relaxation
 
+Treat every validation matrix, cook, timing comparison, recook, read-back, screenshot, and preview in this reference as explicit-check mode only. In default edit mode, make the requested change and stop after the smallest necessary safety check.
+
 Use this reference for a bounded sequence of excavation, deformation, erosion, or loading actions where each action changes the state before the next action begins.
 
 ## Contents

@@ -1,5 +1,7 @@
 # Dirt-pile generator model
 
+The validation cases, sample cooks, coverage runs, geometry comparisons, and visual inspections below are optional user-run checks by default. Execute them only when the user explicitly asks to check, validate, test, audit, confirm, or recheck, apart from the smallest safety check required before a destructive or high-risk operation.
+
 Use this reference for Houdini dirt-pile generators, including projects that use nodes such as `dirt_pile_generator1` and `pile_profile_offset`. Resolve actual node and parameter paths from the consuming project before applying the model.
 
 ## Contents
