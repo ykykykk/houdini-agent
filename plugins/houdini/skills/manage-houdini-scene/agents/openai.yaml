@@ -1,4 +1,4 @@
-interface:
-  display_name: "Houdini Agent"
+interface:
+  display_name: "Houdini Agent"
   short_description: "Edit live Houdini scenes and procedural networks"
   default_prompt: "Use $manage-houdini-scene to complete the requested work in the active Houdini scene."
