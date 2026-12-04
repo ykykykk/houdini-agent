@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "fxhoudini": {
+      "command": "<PATH_TO_FXHOUDINIMCP_VENV>/Scripts/python.exe",
+      "args": [
+        "<PATH_TO_FXHOUDINIMCP_DIR>/thin_server.py"
+      ],
+      "env": {
+        "HOUDINI_HOST": "127.0.0.1",
+        "HOUDINI_PORT": "8100",
+        "FXHOUDINIMCP_TOOL_PROFILE": "thin",
+        "PYTHONUTF8": "1"
+      }
+    }
+  }
+}

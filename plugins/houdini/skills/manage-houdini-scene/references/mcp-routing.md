@@ -4,7 +4,7 @@
 > - `fxhoudini` runs in `FXHOUDINIMCP_TOOL_PROFILE=thin` (**12 curated tools**): `get_houdini_connection_status`, `get_scene_summary`, `get_network_overview`, `get_node_errors_detailed`, `find_error_nodes`, `execute_python`, `execute_hscript`, `get_geometry_info`, `get_attrib_stats`, `capture_screenshot`, `render_viewport`, `save_scene`.
 > - **Prefer batching multi-node / multi-parameter edits inside one narrow, idempotent `execute_python` call** (using `hou`) instead of round-tripping dozens of granular MCP calls.
 > - **Direct RPC CLI** (when any of the 216 raw bridge commands or file-based scripts is useful outside MCP):
->   `C:\Users\22287\AppData\Local\fxhoudinimcp\venv-2.31.0\Scripts\python.exe C:\Users\22287\AppData\Local\fxhoudinimcp\houdini_rpc_cli.py --health | --command <cmd> --params '<json>' | --exec-file <script.py>`
+>   `<FXHOUDINIMCP_DIR>\venv\Scripts\python.exe <FXHOUDINIMCP_DIR>\houdini_rpc_cli.py --health | --command <cmd> --params '<json>' | --exec-file <script.py>`
 > - Set `FXHOUDINIMCP_TOOL_PROFILE=full` (or `FXHOUDINIMCP_EXTRA_TOOLS=tool1,tool2`) in `mcp_config.json` to expose the full upstream v2.31.0 surface.
 
 ## Live sequence

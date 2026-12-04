@@ -1,6 +1,6 @@
 {
   "name": "houdini",
-  "version": "1.0.0+codex.20260903090630",
+  "version": "1.0.0+codex.20260923011702",
   "description": "MCP-first Houdini scene, procedural generator, VEX, CTRL, TOP, and PDG workflows.",
   "author": {
     "name": "Local 3D workflow team"

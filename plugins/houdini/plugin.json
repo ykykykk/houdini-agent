@@ -1,0 +1,15 @@
+{
+  "name": "houdini",
+  "displayName": "Houdini",
+  "version": "1.0.0",
+  "description": "MCP-first Houdini scene, procedural generator, VEX, CTRL, TOP, and PDG workflows.",
+  "author": {
+    "name": "Local 3D workflow team"
+  },
+  "repository": "https://github.com/ykykykk/houdini-agent",
+  "suggestedPrompts": [
+    "Inspect the active Houdini scene and diagnose the selected generator through MCP.",
+    "Update this Houdini VEX and CTRL contract while preserving authored parameter state.",
+    "Update this TOP/Wedge graph, then stop so I can test the export manually."
+  ]
+}
