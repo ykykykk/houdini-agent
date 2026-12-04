@@ -4,10 +4,10 @@
 
 float pile_relaxed_distance(float d; float xi; float kappa; float reference_radius)
 {
-    d = max(d, 0.0);
-    float relaxed = d;
+    float dd = max(d, 0.0);
+    float relaxed = dd;
     if (xi > 1e-6)
-        relaxed -= xi * (1.0 - exp(-d / xi));
+        relaxed -= xi * (1.0 - exp(-dd / xi));
 
     // Bounded whole-slope curvature.  The former kappa*d*d/(2R) term can
     // become non-monotonic for negative kappa at large d, making a profile
@@ -15,8 +15,8 @@ float pile_relaxed_distance(float d; float xi; float kappa; float reference_radi
     // deletion those islands become thin fins.  This rational form has a
     // bounded derivative contribution that tends to kappa/2.
     if (abs(kappa) > 1e-8 && reference_radius > 1e-6)
-        relaxed += kappa * d * d
-            / (2.0 * (reference_radius + d));
+        relaxed += kappa * dd * dd
+            / (2.0 * (reference_radius + dd));
 
     return relaxed;
 }
@@ -149,11 +149,12 @@ float pile_ridge_spacing_remap(
     float v = clamp(variation, 0.0, 0.65);
     float a1 = 0.72 * v;
     float a2 = 0.28 * v;
-    t += a1 / 6.28318530718
-        * (cos(phase1) - cos(6.28318530718 * t + phase1));
-    t += a2 / 12.56637061436
-        * (cos(phase2) - cos(12.56637061436 * t + phase2));
-    return clamp(t, 0.0, 1.0);
+    float u = t;
+    u += a1 / 6.28318530718
+        * (cos(phase1) - cos(6.28318530718 * u + phase1));
+    u += a2 / 12.56637061436
+        * (cos(phase2) - cos(12.56637061436 * u + phase2));
+    return clamp(u, 0.0, 1.0);
 }
 
 // Compact-support polynomial smooth maximum used as static seam deposition.
